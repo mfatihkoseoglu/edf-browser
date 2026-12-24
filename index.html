@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>EDF Browser</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 19 4-13 2 4h6' fill='none' stroke='%23257de0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Y0a9Jr3K.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-uX0Wlwx3.css">
+  </head>
+  <body>
+    <input id="file" type="file" accept=".edf,.bdf,.rec,.json" multiple hidden />
+
+    <main id="welcome">
+      <div class="page">
+        <div class="masthead">
+          <span class="brand"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 13h8l3-10 6 19 4-13 2 4h7" /></svg>EDF Browser</span>
+          <div class="group">
+          <button data-action="demo" data-i18n="app.demo"></button>
+          <div class="group lang" role="group" data-i18n-label="app.language">
+            <button data-lang="tr" lang="tr" title="Türkçe">TR</button><button data-lang="en" lang="en" title="English">EN</button>
+          </div>
+          </div>
+        </div>
+
+        <div class="intro">
+          <h1 data-i18n="landing.title"></h1>
+          <p data-i18n="landing.lead"></p>
+        </div>
+
+        <div class="drop" data-action="open">
+          <div class="paper">
+            <canvas id="trace" aria-hidden="true"></canvas>
+            <span class="calibration" data-i18n="landing.paper"></span>
+          </div>
+          <div class="prompt">
+            <div>
+              <h2 id="drop-title"></h2>
+              <p data-i18n="landing.privacy"></p>
+            </div>
+            <button class="primary" data-action="open" data-i18n="landing.choose"></button>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dt data-i18n="landing.formats"></dt><dd data-i18n="landing.formatsText"></dd></div>
+          <div><dt data-i18n="landing.paperFact"></dt><dd data-i18n="landing.paperFactText"></dd></div>
+          <div><dt data-i18n="landing.long"></dt><dd data-i18n="landing.longText"></dd></div>
+        </dl>
+        <p class="note" data-i18n="landing.disclaimer"></p>
+      </div>
+    </main>
+
+    <div id="app" hidden>
+      <header>
+        <button class="brand" data-action="home" data-i18n-label="bar.home"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 13h8l3-10 6 19 4-13 2 4h7" /></svg></button>
+        <button class="primary" data-action="open" data-i18n="bar.open"></button>
+        <strong id="filename"></strong>
+        <div class="group" role="group" data-i18n-label="bar.time">
+          <button data-action="back" data-i18n-label="bar.back">‹</button>
+          <output id="position" data-i18n-label="bar.position"></output>
+          <button data-action="forward" data-i18n-label="bar.forward">›</button>
+        </div>
+        <select id="window" data-i18n-label="bar.scale"></select>
+        <div class="group" role="group" data-i18n-label="bar.gain">
+          <span id="gain-target"></span>
+          <button data-action="gain-down" data-i18n-label="bar.gainDown">−</button>
+          <button data-action="gain-up" data-i18n-label="bar.gainUp">+</button>
+          <button data-action="gain-reset" data-i18n="bar.reset" data-i18n-label="bar.resetTitle"></button>
+        </div>
+        <button id="ruler" data-action="ruler" data-i18n-label="bar.rulerTitle" aria-pressed="false">
+          <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 1h22v10H1zM5 1v4M9 1v6M13 1v4M17 1v6M21 1v4" /></svg>
+          <span data-i18n="bar.ruler"></span>
+        </button>
+        <button id="mark" data-action="mark" data-i18n-label="bar.markTitle" aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15V1.5h9.5L10 5l2.5 3.5H3" /></svg>
+          <span data-i18n="bar.mark"></span>
+        </button>
+        <div class="group lang" role="group" data-i18n-label="app.language">
+            <button data-lang="tr" lang="tr" title="Türkçe">TR</button><button data-lang="en" lang="en" title="English">EN</button>
+          </div>
+      </header>
+      <nav id="menu" data-i18n-label="menu.label">
+        <button data-panel="filters" aria-expanded="false" data-i18n="menu.filters"></button>
+        <button data-panel="mains" aria-expanded="false" data-i18n="menu.mains"></button>
+        <button data-panel="beats" aria-expanded="false" data-i18n="menu.beats"></button>
+        <button data-panel="hrv" aria-expanded="false" data-i18n="menu.hrv"></button>
+        <button data-panel="report" aria-expanded="false" data-i18n="menu.report"></button>
+      </nav>
+      <aside>
+        <section>
+          <h2><span data-i18n="files.heading"></span><button class="link" data-action="add" data-i18n="files.add"></button></h2>
+          <div id="files"></div>
+        </section>
+        <section>
+          <h2><span data-i18n="side.channels"></span> <button class="link" data-action="toggle-all"></button></h2>
+          <div id="channels"></div>
+        </section>
+        <section id="patient" hidden>
+          <h2><span data-i18n="patient.heading"></span></h2>
+          <div id="patient-marks"></div>
+        </section>
+        <section>
+          <h2 data-i18n="marks.heading"></h2>
+          <div id="marks"></div>
+          <div class="links">
+            <button class="link" id="marks-json" data-action="marks-json"></button>
+            <button class="link" id="marks-export" data-action="marks-export" data-i18n="marks.export" hidden></button>
+          </div>
+          <p class="note" id="marks-status" role="status" hidden></p>
+        </section>
+        <section>
+          <h2 data-i18n="side.events"></h2>
+          <div id="events"></div>
+        </section>
+        <section>
+          <h2 data-i18n="side.info"></h2>
+          <dl id="info"></dl>
+        </section>
+      </aside>
+      <div id="viewer">
+        <canvas role="img" data-i18n-label="view.chart"></canvas>
+        <div class="crosshair" hidden></div>
+        <div class="tooltip" hidden></div>
+        <div class="spacer"></div>
+      </div>
+      <form id="mark-editor" role="dialog" data-i18n-label="marks.editor" autocomplete="off" hidden>
+        <strong id="mark-when"></strong>
+        <label class="field"><span data-i18n="marks.note"></span><input id="mark-text" type="text" list="mark-labels" maxlength="500" required /></label>
+        <datalist id="mark-labels"></datalist>
+        <div class="group">
+          <button class="primary" type="submit" data-i18n="marks.save"></button>
+          <button type="button" id="mark-cancel" data-i18n="marks.cancel"></button>
+          <button type="button" id="mark-delete" data-i18n="marks.delete"></button>
+        </div>
+      </form>
+      <div id="panel" role="region" aria-labelledby="panel-title" hidden>
+        <h2><span id="panel-title"></span><button id="panel-close" data-i18n-label="menu.close">×</button></h2>
+
+        <div id="panel-filters">
+          <p class="note" data-i18n="filter.intro"></p>
+          <label class="check"><input id="band-on" type="checkbox" /> <span data-i18n="filter.apply"></span> <kbd>F</kbd></label>
+          <label class="field"><span data-i18n="filter.preset"></span><select id="preset"></select></label>
+          <p class="note" id="preset-note"></p>
+          <label class="field"><span data-i18n="filter.highpass"></span><select id="highpass"></select></label>
+          <p class="note" id="highpass-note"></p>
+          <label class="field"><span data-i18n="filter.lowpass"></span><select id="lowpass"></select></label>
+          <p class="note" id="lowpass-note"></p>
+          <details id="filter-details">
+            <summary data-i18n="filter.details"></summary>
+            <h3 data-i18n="filter.response"></h3>
+            <p class="note" data-i18n="filter.responseNote"></p>
+            <canvas id="response" class="plot" role="img" data-i18n-label="filter.response"></canvas>
+            <p class="note" data-i18n="filter.design"></p>
+          </details>
+        </div>
+
+        <div id="panel-mains">
+          <label class="check"><input id="mains-on" type="checkbox" /> <span data-i18n="mains.apply"></span></label>
+          <label class="field"><span data-i18n="mains.frequency"></span><select id="mains-hz"></select></label>
+          <label class="field"><span data-i18n="mains.method"></span><select id="mains-method"></select></label>
+          <p class="note" id="mains-explain"></p>
+          <h3 data-i18n="mains.measured"></h3>
+          <dl class="values" id="mains-values"></dl>
+          <p id="mains-advice"></p>
+        </div>
+
+        <div id="panel-beats">
+          <p id="beats-status" role="status"></p>
+          <label class="field" id="beat-channel-row"><span data-i18n="beats.channel"></span><select id="beat-channel"></select></label>
+          <div id="beats-result">
+            <label class="field" id="beats-scope-row"><span data-i18n="scope.label"></span><select id="beats-scope"></select></label>
+            <p class="warning" id="beats-warning"></p>
+            <dl class="values" id="beats-values"></dl>
+            <div class="jumps" id="pauses"></div>
+            <div id="doubtful-row">
+              <dl class="values">
+                <dt data-i18n="beats.doubtful"></dt><dd id="doubtful-count"></dd>
+                <dd class="note" data-i18n="beats.doubtfulNote"></dd>
+              </dl>
+              <div class="jumps" id="doubtful"></div>
+            </div>
+            <label class="check"><input id="beat-marks" type="checkbox" checked /> <span data-i18n="beats.marks"></span></label>
+            <p class="note" data-i18n="beats.marksNote"></p>
+            <button id="export-rr" data-i18n="beats.export"></button>
+            <p class="note" data-i18n="beats.about"></p>
+          </div>
+        </div>
+
+        <div id="panel-hrv">
+          <p id="hrv-status" role="status"></p>
+          <div id="hrv-result">
+            <p class="note" data-i18n="hrv.intro"></p>
+            <label class="field"><span data-i18n="scope.label"></span><select id="hrv-scope"></select></label>
+            <p class="note" id="hrv-range"></p>
+            <p class="warning" id="hrv-warning"></p>
+            <h3 data-i18n="hrv.timeDomain"></h3>
+            <p class="note" data-i18n="hrv.timeNote"></p>
+            <dl class="values" id="hrv-time"></dl>
+            <h3 id="nn-title" data-i18n="hrv.histogram"></h3>
+            <p class="note" id="nn-note" data-i18n="hrv.histogramNote"></p>
+            <canvas id="nn-histogram" class="plot" role="img" data-i18n-label="hrv.histogram"></canvas>
+            <h3 data-i18n="hrv.frequencyDomain"></h3>
+            <p class="note" data-i18n="hrv.frequencyNote"></p>
+            <dl class="values" id="hrv-frequency"></dl>
+            <p class="note" id="spectrum-note" data-i18n="hrv.spectrumNote"></p>
+            <canvas id="spectrum" class="plot" role="img" data-i18n-label="hrv.frequencyDomain"></canvas>
+            <p class="note" id="hrv-frequency-note"></p>
+            <details>
+              <summary data-i18n="filter.details"></summary>
+              <p class="note" data-i18n="hrv.about"></p>
+            </details>
+          </div>
+        </div>
+
+        <div id="panel-report">
+          <p class="note" data-i18n="report.intro"></p>
+          <label class="field"><span data-i18n="report.patientName"></span><input id="report-patient" type="text" autocomplete="off" /></label>
+          <label class="field"><span data-i18n="report.commentLabel"></span><textarea id="report-comment" rows="5"></textarea></label>
+          <p id="report-status" role="status"></p>
+          <button id="report-make" class="primary"></button>
+        </div>
+      </div>
+      <canvas id="trend" role="img" data-i18n-label="trend.title" hidden></canvas>
+      <canvas id="navigator" role="img" data-i18n-label="view.navigator"></canvas>
+    </div>
+
+    <div id="report" role="dialog" aria-modal="true" data-i18n-label="menu.report" hidden>
+      <div class="report-bar">
+        <button id="report-print" class="primary" data-i18n="report.print"></button>
+        <button id="report-close" data-i18n="report.close"></button>
+        <span class="note" data-i18n="report.printHint"></span>
+      </div>
+      <div id="report-page"></div>
+    </div>
+
+    <div id="message" role="alert" hidden></div>
+  </body>
+</html>
