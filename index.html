@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <title>EDF Browser</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 19 4-13 2 4h6' fill='none' stroke='%23257de0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CVXLdtrr.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DNEknYj2.css">
+    <script type="module" crossorigin src="./assets/index-vvAxXLrP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCpfmBWr.css">
   </head>
   <body>
     <input id="file" type="file" accept=".edf,.bdf,.rec,.json" multiple hidden />
@@ -87,6 +87,7 @@
         <button data-panel="mains" aria-expanded="false" data-i18n="menu.mains"></button>
         <button data-panel="beats" aria-expanded="false" data-i18n="menu.beats"></button>
         <button data-panel="hrv" aria-expanded="false" data-i18n="menu.hrv"></button>
+        <button data-panel="average" aria-expanded="false" data-i18n="menu.average"></button>
         <button data-panel="report" aria-expanded="false" data-i18n="menu.report"></button>
         <button data-panel="export" aria-expanded="false" data-i18n="menu.export"></button>
       </nav>
@@ -219,6 +220,29 @@
               <summary data-i18n="filter.details"></summary>
               <p class="note" data-i18n="hrv.about"></p>
             </details>
+          </div>
+        </div>
+
+        <div id="panel-average">
+          <p class="note" data-i18n="average.intro"></p>
+          <p id="average-analysis" role="status"></p>
+          <div id="average-result">
+            <label class="field"><span data-i18n="scope.label"></span><select id="average-scope"></select></label>
+            <p class="note" id="average-range"></p>
+            <p id="average-status" role="status"></p>
+            <p class="warning" id="average-warning"></p>
+            <div id="average-shown">
+              <canvas id="average-plot" class="plot" role="img" data-i18n-label="menu.average"></canvas>
+              <p class="note" id="average-scale"></p>
+              <p id="average-measure" role="status"></p>
+              <table id="average-table"></table>
+              <p class="note" id="average-noise"></p>
+              <button id="average-csv" data-i18n="average.export"></button>
+              <details>
+                <summary data-i18n="filter.details"></summary>
+                <p class="note" data-i18n="average.about"></p>
+              </details>
+            </div>
           </div>
         </div>
 
