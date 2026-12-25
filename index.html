@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <title>EDF Browser</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 19 4-13 2 4h6' fill='none' stroke='%23257de0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-iBJyse8V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C9e4X_Z0.css">
+    <script type="module" crossorigin src="./assets/index-D1tISeK5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dia6dMtQ.css">
   </head>
   <body>
     <input id="file" type="file" accept=".edf,.bdf,.rec,.json" multiple hidden />
@@ -85,6 +85,7 @@
         <button id="record-toggle" class="compact-only" data-action="record" aria-expanded="false" data-i18n="menu.record"></button>
         <button data-panel="filters" aria-expanded="false" data-i18n="menu.filters"></button>
         <button data-panel="mains" aria-expanded="false" data-i18n="menu.mains"></button>
+        <button data-panel="spectrum" aria-expanded="false" data-i18n="menu.spectrum"></button>
         <button data-panel="beats" aria-expanded="false" data-i18n="menu.beats"></button>
         <button data-panel="hrv" aria-expanded="false" data-i18n="menu.hrv"></button>
         <button data-panel="average" aria-expanded="false" data-i18n="menu.average"></button>
@@ -173,6 +174,32 @@
           <h3 data-i18n="mains.measured"></h3>
           <dl class="values" id="mains-values"></dl>
           <p id="mains-advice"></p>
+        </div>
+
+        <div id="panel-spectrum">
+          <p class="note" data-i18n="power.intro"></p>
+          <label class="field"><span data-i18n="power.channel"></span><select id="power-channel"></select></label>
+          <label class="field"><span data-i18n="scope.label"></span><select id="power-scope"></select></label>
+          <p class="note" id="power-range"></p>
+          <p id="power-status" role="status"></p>
+          <p class="warning" id="power-warning"></p>
+          <div id="power-shown" hidden>
+            <p id="power-legend"><i class="raw"></i><span data-i18n="power.raw"></span><i></i><span id="power-filter"></span></p>
+            <canvas id="power-plot" class="plot" role="img" data-i18n-label="menu.spectrum"></canvas>
+            <p id="power-measure"></p>
+            <div id="power-facts"></div>
+            <div id="power-bands">
+              <h3 data-i18n="power.bands"></h3>
+              <dl class="values" id="power-values"></dl>
+              <p class="note" data-i18n="power.bandsNote"></p>
+            </div>
+            <p class="note" id="power-note"></p>
+            <button id="power-csv" data-i18n="average.export"></button>
+            <details>
+              <summary data-i18n="filter.details"></summary>
+              <p class="note" data-i18n="power.about"></p>
+            </details>
+          </div>
         </div>
 
         <div id="panel-beats">
