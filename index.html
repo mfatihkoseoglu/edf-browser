@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <title>EDF Browser</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 19 4-13 2 4h6' fill='none' stroke='%23257de0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CrJcBUU1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BKFtwAZV.css">
+    <script type="module" crossorigin src="./assets/index-iBJyse8V.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9e4X_Z0.css">
   </head>
   <body>
     <input id="file" type="file" accept=".edf,.bdf,.rec,.json" multiple hidden />
@@ -258,6 +258,12 @@
           <p class="note" data-i18n="export.intro"></p>
           <label class="field"><span data-i18n="export.scope"></span><select id="export-scope"></select></label>
           <button id="export-pick" aria-pressed="false"></button>
+          <div id="export-times">
+            <div class="field" role="group" aria-labelledby="export-from-label"><span id="export-from-label" data-i18n="export.from"></span><div class="time"><select id="export-from-day" data-i18n-label="export.day"></select><input id="export-from" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="export-from-label" aria-describedby="export-time-error" /></div></div>
+            <div class="field" role="group" aria-labelledby="export-to-label"><span id="export-to-label" data-i18n="export.to"></span><div class="time"><select id="export-to-day" data-i18n-label="export.day"></select><input id="export-to" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="export-to-label" aria-describedby="export-time-error" /></div></div>
+            <div class="field" role="group" aria-labelledby="export-span-label"><span id="export-span-label" data-i18n="export.span"></span><div class="time"><input id="export-span" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="export-span-label" aria-describedby="export-time-error" /></div></div>
+          </div>
+          <p class="warning" id="export-time-error" role="status"></p>
           <label class="field" id="export-pad-row"><span data-i18n="export.pad"></span><select id="export-pad"></select></label>
           <label class="field"><span data-i18n="export.format"></span><select id="export-format"><option value="edf" data-i18n="export.edf"></option><option value="csv" data-i18n="export.csv"></option></select></label>
           <p class="note" id="export-about"></p>
